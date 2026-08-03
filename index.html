@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Complete Reviewer: The Web and The Internet</title>
+  <!-- Font Awesome for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    /* ----- RESET & BASE ----- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background: #f6f9fc;
+      color: #0b1a2e;
+      line-height: 1.7;
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* ----- SCROLLBAR ----- */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: #eef2f6; }
+    ::-webkit-scrollbar-thumb { background: #b0c4de; border-radius: 8px; }
+
+    /* ----- MOBILE HEADER ----- */
+    .mobile-header {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 64px;
+      background: #ffffff;
+      backdrop-filter: blur(4px);
+      border-bottom: 1px solid rgba(0,0,0,0.05);
+      padding: 0 1.5rem;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 1000;
+      box-shadow: 0 4px 12px rgba(0, 20, 40, 0.04);
+    }
+    .mobile-header h3 {
+      font-size: 1rem;
+      font-weight: 600;
+      color: #1a2c44;
+      letter-spacing: -0.01em;
+    }
+    .menu-toggle {
+      background: none;
+      border: none;
+      font-size: 1.6rem;
+      color: #1a2c44;
+      cursor: pointer;
+      padding: 0 0.25rem;
+    }
+
+    /* ----- SIDEBAR (glassmorphism) ----- */
+    aside {
+      width: 300px;
+      background: rgba(255, 255, 255, 0.75);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-right: 1px solid rgba(255, 255, 255, 0.6);
+      box-shadow: 4px 0 24px rgba(0, 20, 40, 0.04);
+      padding: 2.5rem 1.5rem;
+      position: fixed;
+      height: 100vh;
+      overflow-y: auto;
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 999;
+    }
+    aside h2 {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: #3b5e7e;
+      margin-bottom: 2rem;
+      font-weight: 700;
+      padding-left: 0.5rem;
+      border-left: 3px solid #2b6c9e;
+    }
+    aside ul { list-style: none; }
+    aside ul li { margin-bottom: 0.2rem; }
+    aside ul li a {
+      text-decoration: none;
+      color: #2a4058;
+      font-weight: 500;
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.6rem 1rem;
+      border-radius: 12px;
+      transition: all 0.2s ease;
+    }
+    aside ul li a i {
+      width: 1.25rem;
+      font-size: 0.95rem;
+      color: #547a9e;
+      transition: color 0.2s;
+    }
+    aside ul li a:hover {
+      background: rgba(43, 108, 158, 0.08);
+      color: #1a4b70;
+    }
+    aside ul li a:hover i { color: #1a4b70; }
+
+    /* download button */
+    .download-container {
+      margin-top: 2.5rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid rgba(0,0,0,0.06);
+    }
+    .download-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+      width: 100%;
+      background: linear-gradient(145deg, #1a4b70, #0f3450);
+      color: #fff;
+      text-decoration: none;
+      padding: 0.8rem 1rem;
+      border-radius: 40px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: all 0.25s ease;
+      box-shadow: 0 8px 18px rgba(26, 75, 112, 0.2);
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+    .download-btn:hover {
+      transform: translateY(-2px);
+      background: linear-gradient(145deg, #1f5a85, #123a59);
+      box-shadow: 0 12px 24px rgba(26, 75, 112, 0.3);
+    }
+    .download-btn i { font-size: 1.1rem; }
+
+    /* ----- MAIN CONTENT (clean cards) ----- */
+    main {
+      margin-left: 300px;
+      flex: 1;
+      padding: 2.5rem 3rem 4rem;
+      max-width: 1100px;
+    }
+
+    section {
+      background: #ffffff;
+      border-radius: 28px;
+      padding: 2.5rem 3rem;
+      margin-bottom: 2.5rem;
+      box-shadow: 0 8px 30px rgba(0, 20, 40, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.7);
+      transition: box-shadow 0.2s;
+    }
+    section:hover {
+      box-shadow: 0 12px 40px rgba(0, 20, 40, 0.06);
+    }
+
+    h1 {
+      font-size: 2.4rem;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      color: #0b1a2e;
+      margin-bottom: 0.75rem;
+      background: linear-gradient(145deg, #0b1a2e, #1f4a6e);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    h2 {
+      font-size: 1.6rem;
+      font-weight: 650;
+      color: #1a4b70;
+      margin-bottom: 1.25rem;
+      padding-bottom: 0.6rem;
+      border-bottom: 2px solid #e7edf4;
+      letter-spacing: -0.02em;
+    }
+    h3 {
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: #1f3b54;
+      margin-top: 2rem;
+      margin-bottom: 0.8rem;
+    }
+    h4 {
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #4a6f8f;
+      margin-top: 1.5rem;
+      margin-bottom: 0.5rem;
+      font-weight: 600;
+    }
+
+    p {
+      color: #1f3b54;
+      margin-bottom: 1rem;
+      font-size: 1.02rem;
+    }
+
+    ul, ol {
+      padding-left: 1.6rem;
+      margin-bottom: 1.25rem;
+      color: #1f3b54;
+    }
+    li {
+      margin-bottom: 0.4rem;
+      font-size: 1rem;
+    }
+    strong {
+      color: #0b1a2e;
+      font-weight: 600;
+    }
+
+    .highlight-box {
+      background: #ecf3fa;
+      border-left: 5px solid #2b6c9e;
+      padding: 1.2rem 1.8rem;
+      margin: 1.8rem 0;
+      border-radius: 16px 8px 8px 16px;
+      box-shadow: inset 0 1px 4px rgba(0,0,0,0.02);
+    }
+    .highlight-box p {
+      color: #0b1a2e;
+      margin-bottom: 0.3rem;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1.8rem 0;
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.02);
+    }
+    th {
+      background: #e7eef7;
+      color: #0b1a2e;
+      font-weight: 600;
+      padding: 0.9rem 1.2rem;
+      border: 1px solid #dae3ed;
+    }
+    td {
+      padding: 0.8rem 1.2rem;
+      border: 1px solid #dae3ed;
+      background: #ffffff;
+      color: #1f3b54;
+    }
+
+    /* small icon accent */
+    .section-icon {
+      display: inline-block;
+      margin-right: 0.5rem;
+      color: #2b6c9e;
+    }
+
+    /* responsive */
+    @media (max-width: 992px) {
+      .mobile-header { display: flex; }
+      aside {
+        transform: translateX(-100%);
+        top: 64px;
+        height: calc(100vh - 64px);
+        width: 280px;
+        background: rgba(255, 255, 255, 0.92);
+        backdrop-filter: blur(16px);
+        border-right: 1px solid rgba(255,255,255,0.3);
+      }
+      aside.active { transform: translateX(0); }
+      main {
+        margin-left: 0;
+        padding: 5.5rem 1.2rem 2.5rem;
+      }
+      section { padding: 1.8rem 1.5rem; }
+      h1 { font-size: 2rem; }
+    }
+
+    @media (max-width: 480px) {
+      section { padding: 1.5rem 1rem; }
+      ul, ol { padding-left: 1.2rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- MOBILE HEADER -->
+<header class="mobile-header">
+  <h3><i class="fas fa-book-open" style="margin-right: 8px; color: #2b6c9e;"></i>Reviewer</h3>
+  <button class="menu-toggle" onclick="toggleMenu()"><i class="fas fa-bars"></i></button>
+</header>
+
+<!-- SIDEBAR -->
+<aside id="sidebar">
+  <h2><i class="fas fa-compass" style="margin-right: 8px;"></i> Contents</h2>
+  <ul>
+    <li><a href="#web-internet" onclick="closeMenu()"><i class="fas fa-globe"></i> Web &amp; Internet</a></li>
+    <li><a href="#what-is-web" onclick="closeMenu()"><i class="fas fa-puzzle-piece"></i> What is Web?</a></li>
+    <li><a href="#tim-berners-lee" onclick="closeMenu()"><i class="fas fa-user-astronaut"></i> Tim Berners-Lee</a></li>
+    <li><a href="#types-of-web" onclick="closeMenu()"><i class="fas fa-layer-group"></i> Types of Web</a></li>
+    <li><a href="#types-of-websites" onclick="closeMenu()"><i class="fas fa-sitemap"></i> Types of Websites</a></li>
+    <li><a href="#the-internet" onclick="closeMenu()"><i class="fas fa-network-wired"></i> The Internet</a></li>
+    <li><a href="#major-components" onclick="closeMenu()"><i class="fas fa-microchip"></i> Components</a></li>
+    <li><a href="#internet-terms" onclick="closeMenu()"><i class="fas fa-graduation-cap"></i> Terms &amp; Def.</a></li>
+  </ul>
+  <div class="download-container">
+    <a href="MIDTERMLECT.docx" download class="download-btn">
+      <i class="fas fa-file-word"></i> Download Reviewer (.docx)
+    </a>
+  </div>
+</aside>
+
+<!-- MAIN CONTENT -->
+<main>
+
+  <!-- 1 -->
+  <section id="web-internet">
+    <h1><i class="fas fa-globe-americas" style="color: #2b6c9e; margin-right: 12px;"></i>The Web and The Internet</h1>
+    <div class="highlight-box">
+      <p><strong>IT IS IMPORTANT TO UNDERSTAND THAT THE WEB IS NOT THE SAME AS THE INTERNET.</strong></p>
+    </div>
+    <ul>
+      <li>The Internet is like a network of roads of highways.</li>
+      <li>The Web is like the houses, school, hospital, and shopping malls built along the road.</li>
+    </ul>
+  </section>
+
+  <!-- 2 -->
+  <section id="what-is-web">
+    <h2><i class="fas fa-puzzle-piece section-icon"></i>What is Web (WWW)?</h2>
+    <p>The Web (World Wide Web) consists of information organized into Web pages containing text and graphic images.</p>
+    <p>The world wide web is larger collection of interconnected documents or content. It contains hypertext links, or highlighted keywords and images that lead to related information.</p>
+    <p>A collection of linked Web pages that has a common theme or focus is called a Web site.</p>
+    <p>Website is a collection of related web pages that are connected under a single domain name and stored on web server. Websites are created to provide information, offer services, sell products, or allow users to communicate online.</p>
+    <p>The main page that all of the pages on a particular Web site are organized around and link back to is called the site’s home page.</p>
+    
+    <h3>A website is commonly made up of different web pages, such as:</h3>
+    <ul>
+      <li><strong>Home Page</strong> – The main page of the website.</li>
+      <li><strong>About Us</strong> – Provides information about the organization or company.</li>
+      <li><strong>Services or Products</strong> – Shows what the website offers.</li>
+      <li><strong>Contact Us</strong> – Displays contact details or a contact form.</li>
+      <li><strong>Gallery or Blog</strong> – Contains images, articles, or updates.</li>
+    </ul>
+    <p>Web page is a single page within a website. It contains information such as text, images, videos, and links.</p>
+    <div class="highlight-box">
+      <p>Website = book</p>
+      <p>Web page = One page in book</p>
+    </div>
+  </section>
+
+  <!-- 3 -->
+  <section id="tim-berners-lee">
+    <h2><i class="fas fa-user-astronaut section-icon"></i>Timothy John Berners-Lee</h2>
+    <p>also known as TimBL, is an English engineer and computer scientist best known as the inventor of the World Wide Web. He is a Professorial Fellow of Computer Science at the University of Oxford and a professor at the Massachusetts Institute of Technology.</p>
+  </section>
+
+  <!-- 4 -->
+  <section id="types-of-web">
+    <h2><i class="fas fa-layer-group section-icon"></i>Types of Web</h2>
+
+    <h3>WEB 1.0 (READ-ONLY STATIC WEB)</h3>
+    <ul>
+      <li>It is an old internet that only allows people to read from the internet. First stage worldwide linking web pages and hyperlink. Web is use as “information portal”.</li>
+      <li>Most read only web. If focused on company’s home pages.</li>
+      <li>Dividing the world wide web into usable directories.</li>
+      <li>It means web is use as “Information Portal”.</li>
+      <li>It started with the simple idea “put content together”.</li>
+      <li><strong>STATIC WEBSITE</strong> – A static website displays fixed content that does not change unless manually updated by the developer.</li>
+    </ul>
+
+    <h3>WEB 2.0 (READ-WRITE INTERACTIVE WEB)</h3>
+    <ul>
+      <li>A term used to describe a new generation of Web services and applications with an increasing emphasis on human collaboration.</li>
+      <li>It is a platform that gives users the possibility (liberty) to control their data.</li>
+      <li>This is about user-generated content and the read-write web.</li>
+      <li>People are consuming as well as contributing information through blogs or sites.</li>
+      <li>Allows the user to interact with the page known as DYNAMIC PAGE.</li>
+      <li>Is focused on the ability for people to collaborate and share information online via social media, blogging and Web-based communities.</li>
+      <li><strong>DYNAMIC WEBSITE</strong> – A dynamic website displays content that can change automatically based on user actions, time, or data from a database, making it interactive and up-to-date without needing manual edits.</li>
+    </ul>
+
+    <h3>Example of Web 2.0</h3>
+    <p><strong>A. Social Networking</strong> – is the use of Internet-based social media sites to stay connected with friends, family, colleagues, customers, or clients. Social networking can have a social purpose, a business purpose, or both, through sites such as:</p>
+    <ul>
+      <li>Facebook &nbsp;&nbsp; Pinterest</li>
+      <li>Twitter &nbsp;&nbsp;&nbsp; Tumblr</li>
+      <li>LinkedIn &nbsp;&nbsp; Instagram</li>
+      <li>Google+ &nbsp;&nbsp; Page</li>
+    </ul>
+
+    <p><strong>B. BLOGS</strong> – is a discussion or informational website published on the world wide web consisting of discrete, often informal diary-style text entries (posts). Posts are typically displayed in reverse chronological order, so that the most recent post appears first, at the top of the web page.</p>
+    <p><em>Example:</em> WordPress, Bloggers, Tumblr</p>
+    <h4>TYPES OF BLOGS</h4>
+    <ul>
+      <li><strong>PERSONAL BLOGS</strong> – diaries or life experiences</li>
+      <li><strong>TRAVEL BLOGS</strong> – sharing trips and adventures</li>
+      <li><strong>FOOD BLOGS</strong> – recipes and cooking tips</li>
+      <li><strong>EDUCATIONAL BLOGS</strong> – tutorials and study tips</li>
+      <li><strong>TECH BLOGS</strong> – product reviews and updates</li>
+    </ul>
+
+    <p><strong>C. WIKI</strong> – is a hypertext publication collaboratively edited and managed by its own audience directly using a web browser. A typical wiki contains multiple pages for the subjects or scope of the project and may be either open to the public or limited to use within an organization for maintaining its internal knowledge base.</p>
+    <p><em>WIKI</em> – A Hawaiian word that means “quick” or “fast”.</p>
+    <ul>
+      <li>Wikipedia &nbsp;&nbsp; Wikivoyage</li>
+      <li>Wikibooks &nbsp;&nbsp; Wikidata</li>
+      <li>Wikiversity &nbsp; Wikinews</li>
+      <li>Commons &nbsp;&nbsp;&nbsp; Wikispecies</li>
+      <li>Wiktionary &nbsp;&nbsp; MediaWiki</li>
+      <li>Wikiquote</li>
+    </ul>
+
+    <p><strong>D. VIDEO SHARING SITES</strong> – a website that lets people upload and share their video clips with the public at large or to invited guests.</p>
+    <p><em>Example:</em> YouTube, Photobucket, TikTok, Facebook, Twitter, Metacafe, LinkedIn, Vech, Instagram Stories, Flickr, Dailymotion, Photobucket, VimeoPro, Myspace.com</p>
+
+    <h3>Key Features of Web 2.0</h3>
+    <ul>
+      <li><strong>Folksonomy</strong> – allows users to categorize and classify/arrange information using freely chosen keywords (e.g. tagging).</li>
+      <li><strong>Rich User Interface</strong> – content is dynamic and is responsive to user’s input. An example would be a website that shows local content.</li>
+      <li><strong>User Participation</strong> – the owner of website is not the only one who is able to put content. Others are able to place a content on their own by means of comments, reviews, and evaluation.</li>
+    </ul>
+
+    <h3>WEB 3.0 (READ-WRITE INTELLIGENT WEB)</h3>
+    <ul>
+      <li>Suggested name by John Markoff of the New York Times for the third generation of the web.</li>
+      <li>Web 3.0 will be more connected, open, and intelligent, with semantic web technologies, distributed databases, natural language processing, machine learning, machine reasoning and autonomous agents.</li>
+      <li>Changing the web into a language that can be read and categorized by the system rather than humans.</li>
+    </ul>
+  </section>
+
+  <!-- 5 -->
+  <section id="types-of-websites">
+    <h2><i class="fas fa-sitemap section-icon"></i>Types of Websites</h2>
+    <ul>
+      <li><strong>ECOMMERCE WEBSITE</strong> – An eCommerce website is a type of website that allows users to buy and sell products or services online.</li>
+      <li><strong>BUSINESS WEBSITE</strong> – is any website that’s devoted to representing a specific business. It should be branded like the business (the same logo and positioning) and communicate the types of products and/or services the business offers.</li>
+      <li><strong>ENTERTAINMENT WEBSITE</strong> – If you think about your internet browsing habits, you can probably think of a few websites that you visit purely for entertainment purposes.</li>
+      <li><strong>PORTFOLIO WEBSITE</strong> – are sites devoted to showing examples of past work. Service providers who want to show potential clients the quality of the work they provide can use a portfolio website to collect some of the best samples of past work they’ve done.</li>
+      <li><strong>MEDIA WEBSITE</strong> – collect news stories or other reporting. There’s some overlap here with entertainment websites, but media websites are more likely to include reported pieces in addition to or instead of content meant purely for entertainment.</li>
+      <li><strong>BROCHURE WEBSITE</strong> – are a simplified form of business websites. A simple brochure site that includes just a few pages that lay out the basics of what you do and provide contact information may be enough for you.</li>
+      <li><strong>Nonprofit Website</strong> – A nonprofit website is the easiest way for many potential donors to make donations and will be the first place many people look to learn more about a nonprofit and determine if they want to support it.</li>
+      <li><strong>Educational Website</strong> – These websites have the primary goal of either providing educational materials to visitors or providing information on an educational institution to them.
+        <ul>
+          <li>DepEd Commons – Philippine online learning platform</li>
+          <li>Khan Academy – free math and science lessons</li>
+          <li>Coursera / Edmodo / Google Classroom – online courses and class management</li>
+          <li>Duolingo – language learning</li>
+        </ul>
+      </li>
+      <li><strong>INFOPRENEUR WEBSITE</strong> – Infopreneurs create and sell information products. That could be in the form of courses, tutorials, videos or eBooks.</li>
+      <li><strong>PERSONAL WEBSITE</strong> – Not all websites exist to make money in some way or another. Many people find value in creating personal websites to put their own thoughts out into the world. This category includes personal blogs, vlogs, and photo diaries people share with the world.</li>
+      <li><strong>WEB PORTAL</strong> – are often websites designed for internal purposes at a business, organization, or institution. They collect information in different formats from different sources into one place to make all relevant information accessible to the people who need to see it.</li>
+      <li><strong>WIKI OR COMMUNITY FORUM WEBSITE</strong> – A wiki is any website where various users are able to collaborate on content and all make their own tweaks and changes as they see fit. There are wikis for fan communities, for business resources, and for collecting valuable information sources.</li>
+    </ul>
+  </section>
+
+  <!-- 6 -->
+  <section id="the-internet">
+    <h2><i class="fas fa-network-wired section-icon"></i>The Internet</h2>
+    <p>The Internet or “net” (network of network) is the largest computer network in the world that connects billions of computer user.</p>
+    <p>The word internet comes from combination between “interconnection” and “network”.</p>
+    <p>Network is a collection of computers and devices connected via communication channels and transmission media allow to share resources (hardware, software, data, information). Generally, nobody owns the internet.</p>
+
+    <h3>HISTORY OF INTERNET?</h3>
+    <ul>
+      <li><strong>ARPA</strong> (Advanced Research Project Agency) – started an experimental computer network in January 2, 1969.</li>
+      <li>In 1982 the word internet started.</li>
+      <li><strong>TCP/IP</strong> is the fundamental set of protocols that makes the internet work.
+        <ul>
+          <li>The language that computers use to talk to each other over the internet.</li>
+          <li>TCP/IP stands for Transmission Control Protocol/Internet Protocol and is a suite of communication protocols used to interconnect network devices on the internet.</li>
+        </ul>
+      </li>
+    </ul>
+    <p><strong>Vinton Gray Cerf ForMemRS:</strong> is an American Internet pioneer and is recognized as one of "the fathers of the Internet", sharing this title with TCP/IP co-developer Bob Kahn.</p>
+  </section>
+
+  <!-- 7 -->
+  <section id="major-components">
+    <h2><i class="fas fa-microchip section-icon"></i>Major Components of Internet</h2>
+
+    <p><strong>1. SERVERS</strong> is a computer program that provides service to another computer program and its user.</p>
+    <h3>TYPES OF SERVER</h3>
+    <ul>
+      <li><strong>APPLICATION SERVER</strong> – a program in computer that provides the business logic for an application program.</li>
+      <li><strong>WEB SERVER</strong> – a computer program that serves requested HTML pages or files.</li>
+      <li><strong>PROXY SERVER</strong> – is a software that acts as an intermediary between an endpoint device, such as computer and another server from which a user is requesting.</li>
+      <li><strong>MAIL SERVER</strong> – is an application that receives incoming e-mail from local users and remote senders and forward outgoing e-mail for delivery.</li>
+      <li><strong>FILE SERVER</strong> – is a computer responsible for central storage and management of data files so that another computer on the same network can access them.</li>
+      <li><strong>POLICY SERVER</strong> – is a security component of a policy – based network that provides authorization services and facilities tracking and control of files.</li>
+      <li><strong>DATABASE SERVER</strong> – stores, manages, and processes databases. It allows applications to retrieve, update, and organize data efficiently.<br><em>Examples:</em> MySQL, Microsoft SQL Server, Oracle Database.</li>
+      <li><strong>FTP (file transfer protocol) server</strong> – is used to upload and download files between computer over a network.</li>
+    </ul>
+
+    <p><strong>2. IP ADDRESS</strong> – (Internet Protocol) is a numerical label assigned to each device. This provides identity to a network device.</p>
+
+    <p><strong>3. BROWSER</strong> – is an application program that provides a way to look information on the web.</p>
+    <ul>
+      <li>Google Chrome</li>
+      <li>Safari</li>
+      <li>Internet Explorer (Microsoft Edge)</li>
+      <li>Opera</li>
+      <li>Mozilla Firefox</li>
+    </ul>
+
+    <p><strong>4. DOMAIN NAME SYSTEM (DNS)</strong> – is the phonebook of internet. We access information online through domain names.</p>
+    <p><em>Examples of DNS:</em> www.facebook.com, www.pup.edu.ph, www.academia.edu</p>
+    <table>
+      <tr><th>Extension</th><th>Meaning</th></tr>
+      <tr><td>.com</td><td>Commercial</td></tr>
+      <tr><td>.org</td><td>Organization</td></tr>
+      <tr><td>.net</td><td>Network</td></tr>
+      <tr><td>.edu</td><td>Education</td></tr>
+      <tr><td>.gov</td><td>National and State Government Agency</td></tr>
+      <tr><td>.ph</td><td>Philippine</td></tr>
+      <tr><td>.au</td><td>Australian</td></tr>
+      <tr><td>.uk</td><td>United Kingdom</td></tr>
+    </table>
+
+    <p><strong>5. INTERNET SERVICE PROVIDER (ISP)</strong> – is an organization that provides services for accessing, using or participating in the internet.</p>
+    <ul>
+      <li><strong>National ISP</strong> – provided internet access to a specific geographic area.</li>
+      <li><strong>Regional ISP</strong> – business that provides internet access in cities and towns nationwide.</li>
+      <li><em>Examples of ISP:</em> PLDT, Globe, Converge, Sky Broadband, Streamtech.</li>
+    </ul>
+  </section>
+
+  <!-- 8 -->
+  <section id="internet-terms">
+    <h2><i class="fas fa-graduation-cap section-icon"></i>Internet Terms and Definition</h2>
+    <ul>
+      <li><strong>INTERNET</strong> – A global network of thousands of computer networks linked by data lines and wireless systems.</li>
+      <li><strong>WEB</strong> – a collection of billions of webpages that you can view with a web browser.</li>
+      <li><strong>EMAIL</strong> – the most common method of sending and receiving messages online.</li>
+      <li><strong>SOCIAL MEDIA</strong> – websites and apps that allow people to share comments, photos, and videos.</li>
+      <li><strong>ONLINE GAMING</strong> – games that allow people to play with and against each other over the Internet.</li>
+      <li><strong>SOFTWARE UPDATES</strong> – operating system and application updates can typically downloaded from the Internet.</li>
+      <li><strong>HTML</strong> – Hypertext Markup Language is a coding language used to tell a browser how to place pictures, text, multimedia and links to create a web page.</li>
+      <li><strong>URL</strong> – Uniform Resource Locator is a web address used to connect to a remote resource on the world wide web.</li>
+      <li><strong>BIT</strong> – is a single digit in the binary numbering system (base 2). For example: 1 is a bit or 0 is a bit.</li>
+      <li><strong>BYTE</strong> – generally consists of eight bits.</li>
+      <li><strong>Upload</strong> – To upload is to transfer data from your computer to another computer.</li>
+      <li><strong>Download</strong> – To download is to transfer data from another computer to your computer.</li>
+      <li><strong>HTTP</strong> – is the acronym for Hypertext Transfer Protocol, the data communication standard of web pages. When a web page has this prefix, the links, text, and pictures should work correctly in a web browser.</li>
+      <li><strong>HTTPS</strong> – is the acronym for Hypertext Transfer Protocol Secure.</li>
+      <li><strong>Router</strong> – modem combination is the hardware device that acts as the traffic cop for network signals arriving at your home or business from your ISP.</li>
+      <li><strong>Encryption</strong> – is the mathematical scrambling of data so that it is hidden from eavesdroppers.</li>
+      <li><strong>FTP (File Transfer Protocol)</strong> – A protocol used to transfer files between computers over a network.</li>
+      <li><strong>Bandwidth</strong> – The maximum amount of data that can be transmitted over an Internet connection in a given time.</li>
+      <li><strong>Cloud Storage</strong> – Online storage where files are saved and accessed over the Internet.</li>
+      <li><strong>Wi-Fi</strong> – A wireless technology that connects devices to a local network and the Internet.</li>
+      <li><strong>Cookie</strong> – A small file stored by a website on your browser to remember information about you.</li>
+      <li><strong>Cache</strong> – Temporary storage that helps websites load faster by saving frequently used data.</li>
+      <li><strong>Web Bot</strong> – A term that applies to programs/applets (macros and intelligent agents) used on the Internet. Such bots perform a repetitive function, such as posting messages to multiple newsgroups or doing searches for information.</li>
+      <li><strong>Search Engine</strong> – specialized software, such as Google and Yahoo, that lets www browser users search for information on the web by using keywords, phrases.</li>
+    </ul>
+  </section>
+
+</main>
+
+<script>
+  function toggleMenu() {
+    document.getElementById('sidebar').classList.toggle('active');
+  }
+  function closeMenu() {
+    if (window.innerWidth <= 992) {
+      document.getElementById('sidebar').classList.remove('active');
+    }
+  }
+</script>
+</body>
+</html>
