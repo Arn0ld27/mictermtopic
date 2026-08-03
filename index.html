@@ -133,6 +133,7 @@
       transition: all 0.25s ease;
       box-shadow: 0 8px 18px rgba(26, 75, 112, 0.2);
       border: 1px solid rgba(255,255,255,0.1);
+      cursor: pointer;
     }
     .download-btn:hover {
       transform: translateY(-2px);
@@ -261,6 +262,33 @@
       color: #2b6c9e;
     }
 
+    /* Success message */
+    .toast-message {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      background: #1a4b70;
+      color: white;
+      padding: 16px 24px;
+      border-radius: 12px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+      font-weight: 500;
+      transform: translateY(100px);
+      opacity: 0;
+      transition: all 0.4s ease;
+      z-index: 2000;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .toast-message.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+    .toast-message i {
+      font-size: 1.2rem;
+    }
+
     /* responsive */
     @media (max-width: 992px) {
       .mobile-header { display: flex; }
@@ -290,6 +318,12 @@
 </head>
 <body>
 
+<!-- TOAST MESSAGE -->
+<div class="toast-message" id="toastMessage">
+  <i class="fas fa-check-circle"></i>
+  <span>Download started! Check your downloads folder.</span>
+</div>
+
 <!-- MOBILE HEADER -->
 <header class="mobile-header">
   <h3><i class="fas fa-book-open" style="margin-right: 8px; color: #2b6c9e;"></i>Reviewer</h3>
@@ -310,9 +344,9 @@
     <li><a href="#internet-terms" onclick="closeMenu()"><i class="fas fa-graduation-cap"></i> Terms &amp; Def.</a></li>
   </ul>
   <div class="download-container">
-    <a href="MIDTERMLECT.docx" download class="download-btn">
+    <button class="download-btn" onclick="downloadReviewer()">
       <i class="fas fa-file-word"></i> Download Reviewer (.docx)
-    </a>
+    </button>
   </div>
 </aside>
 
@@ -338,7 +372,7 @@
     <p>The world wide web is larger collection of interconnected documents or content. It contains hypertext links, or highlighted keywords and images that lead to related information.</p>
     <p>A collection of linked Web pages that has a common theme or focus is called a Web site.</p>
     <p>Website is a collection of related web pages that are connected under a single domain name and stored on web server. Websites are created to provide information, offer services, sell products, or allow users to communicate online.</p>
-    <p>The main page that all of the pages on a particular Web site are organized around and link back to is called the site’s home page.</p>
+    <p>The main page that all of the pages on a particular Web site are organized around and link back to is called the site's home page.</p>
     
     <h3>A website is commonly made up of different web pages, such as:</h3>
     <ul>
@@ -367,11 +401,11 @@
 
     <h3>WEB 1.0 (READ-ONLY STATIC WEB)</h3>
     <ul>
-      <li>It is an old internet that only allows people to read from the internet. First stage worldwide linking web pages and hyperlink. Web is use as “information portal”.</li>
-      <li>Most read only web. If focused on company’s home pages.</li>
+      <li>It is an old internet that only allows people to read from the internet. First stage worldwide linking web pages and hyperlink. Web is use as "information portal".</li>
+      <li>Most read only web. If focused on company's home pages.</li>
       <li>Dividing the world wide web into usable directories.</li>
-      <li>It means web is use as “Information Portal”.</li>
-      <li>It started with the simple idea “put content together”.</li>
+      <li>It means web is use as "Information Portal".</li>
+      <li>It started with the simple idea "put content together".</li>
       <li><strong>STATIC WEBSITE</strong> – A static website displays fixed content that does not change unless manually updated by the developer.</li>
     </ul>
 
@@ -407,7 +441,7 @@
     </ul>
 
     <p><strong>C. WIKI</strong> – is a hypertext publication collaboratively edited and managed by its own audience directly using a web browser. A typical wiki contains multiple pages for the subjects or scope of the project and may be either open to the public or limited to use within an organization for maintaining its internal knowledge base.</p>
-    <p><em>WIKI</em> – A Hawaiian word that means “quick” or “fast”.</p>
+    <p><em>WIKI</em> – A Hawaiian word that means "quick" or "fast".</p>
     <ul>
       <li>Wikipedia &nbsp;&nbsp; Wikivoyage</li>
       <li>Wikibooks &nbsp;&nbsp; Wikidata</li>
@@ -423,7 +457,7 @@
     <h3>Key Features of Web 2.0</h3>
     <ul>
       <li><strong>Folksonomy</strong> – allows users to categorize and classify/arrange information using freely chosen keywords (e.g. tagging).</li>
-      <li><strong>Rich User Interface</strong> – content is dynamic and is responsive to user’s input. An example would be a website that shows local content.</li>
+      <li><strong>Rich User Interface</strong> – content is dynamic and is responsive to user's input. An example would be a website that shows local content.</li>
       <li><strong>User Participation</strong> – the owner of website is not the only one who is able to put content. Others are able to place a content on their own by means of comments, reviews, and evaluation.</li>
     </ul>
 
@@ -440,10 +474,10 @@
     <h2><i class="fas fa-sitemap section-icon"></i>Types of Websites</h2>
     <ul>
       <li><strong>ECOMMERCE WEBSITE</strong> – An eCommerce website is a type of website that allows users to buy and sell products or services online.</li>
-      <li><strong>BUSINESS WEBSITE</strong> – is any website that’s devoted to representing a specific business. It should be branded like the business (the same logo and positioning) and communicate the types of products and/or services the business offers.</li>
+      <li><strong>BUSINESS WEBSITE</strong> – is any website that's devoted to representing a specific business. It should be branded like the business (the same logo and positioning) and communicate the types of products and/or services the business offers.</li>
       <li><strong>ENTERTAINMENT WEBSITE</strong> – If you think about your internet browsing habits, you can probably think of a few websites that you visit purely for entertainment purposes.</li>
-      <li><strong>PORTFOLIO WEBSITE</strong> – are sites devoted to showing examples of past work. Service providers who want to show potential clients the quality of the work they provide can use a portfolio website to collect some of the best samples of past work they’ve done.</li>
-      <li><strong>MEDIA WEBSITE</strong> – collect news stories or other reporting. There’s some overlap here with entertainment websites, but media websites are more likely to include reported pieces in addition to or instead of content meant purely for entertainment.</li>
+      <li><strong>PORTFOLIO WEBSITE</strong> – are sites devoted to showing examples of past work. Service providers who want to show potential clients the quality of the work they provide can use a portfolio website to collect some of the best samples of past work they've done.</li>
+      <li><strong>MEDIA WEBSITE</strong> – collect news stories or other reporting. There's some overlap here with entertainment websites, but media websites are more likely to include reported pieces in addition to or instead of content meant purely for entertainment.</li>
       <li><strong>BROCHURE WEBSITE</strong> – are a simplified form of business websites. A simple brochure site that includes just a few pages that lay out the basics of what you do and provide contact information may be enough for you.</li>
       <li><strong>Nonprofit Website</strong> – A nonprofit website is the easiest way for many potential donors to make donations and will be the first place many people look to learn more about a nonprofit and determine if they want to support it.</li>
       <li><strong>Educational Website</strong> – These websites have the primary goal of either providing educational materials to visitors or providing information on an educational institution to them.
@@ -464,8 +498,8 @@
   <!-- 6 -->
   <section id="the-internet">
     <h2><i class="fas fa-network-wired section-icon"></i>The Internet</h2>
-    <p>The Internet or “net” (network of network) is the largest computer network in the world that connects billions of computer user.</p>
-    <p>The word internet comes from combination between “interconnection” and “network”.</p>
+    <p>The Internet or "net" (network of network) is the largest computer network in the world that connects billions of computer user.</p>
+    <p>The word internet comes from combination between "interconnection" and "network".</p>
     <p>Network is a collection of computers and devices connected via communication channels and transmission media allow to share resources (hardware, software, data, information). Generally, nobody owns the internet.</p>
 
     <h3>HISTORY OF INTERNET?</h3>
@@ -569,11 +603,111 @@
   function toggleMenu() {
     document.getElementById('sidebar').classList.toggle('active');
   }
+  
   function closeMenu() {
     if (window.innerWidth <= 992) {
       document.getElementById('sidebar').classList.remove('active');
     }
   }
+
+  function downloadReviewer() {
+    // Get all the content from the main sections
+    const sections = document.querySelectorAll('main section');
+    let content = '';
+
+    sections.forEach(section => {
+      // Get the heading
+      const heading = section.querySelector('h1, h2');
+      if (heading) {
+        content += heading.textContent + '\n\n';
+      }
+      
+      // Get all paragraphs
+      const paragraphs = section.querySelectorAll('p');
+      paragraphs.forEach(p => {
+        content += p.textContent + '\n\n';
+      });
+      
+      // Get all list items
+      const lists = section.querySelectorAll('ul, ol');
+      lists.forEach(list => {
+        const items = list.querySelectorAll('li');
+        items.forEach(item => {
+          content += '• ' + item.textContent + '\n';
+        });
+        content += '\n';
+      });
+      
+      // Get highlight boxes
+      const highlights = section.querySelectorAll('.highlight-box');
+      highlights.forEach(h => {
+        const p = h.querySelector('p');
+        if (p) content += p.textContent + '\n\n';
+      });
+      
+      // Get tables
+      const tables = section.querySelectorAll('table');
+      tables.forEach(table => {
+        const rows = table.querySelectorAll('tr');
+        rows.forEach(row => {
+          const cells = row.querySelectorAll('th, td');
+          const rowData = [];
+          cells.forEach(cell => rowData.push(cell.textContent));
+          content += rowData.join(' | ') + '\n';
+        });
+        content += '\n';
+      });
+      
+      content += '═══════════════════════════════════════\n\n';
+    });
+
+    // Create a Blob with the content
+    const blob = new Blob([content], { type: 'application/msword' });
+    
+    // Create a download link
+    const link = document.createElement('a');
+    link.href = URL.createObjectURL(blob);
+    link.download = 'The_Web_and_The_Internet_Reviewer.docx';
+    
+    // Trigger the download
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    
+    // Clean up the URL object
+    setTimeout(() => {
+      URL.revokeObjectURL(link.href);
+    }, 100);
+    
+    // Show success toast message
+    showToast();
+  }
+
+  function showToast() {
+    const toast = document.getElementById('toastMessage');
+    toast.classList.add('show');
+    
+    // Hide after 4 seconds
+    setTimeout(() => {
+      toast.classList.remove('show');
+    }, 4000);
+  }
+
+  // Close sidebar when clicking outside on mobile
+  document.addEventListener('click', function(event) {
+    const sidebar = document.getElementById('sidebar');
+    const isMobile = window.innerWidth <= 992;
+    
+    if (isMobile && sidebar.classList.contains('active')) {
+      const isClickInside = sidebar.contains(event.target) || 
+                           event.target.closest('.mobile-header') || 
+                           event.target.closest('.menu-toggle');
+      
+      if (!isClickInside) {
+        sidebar.classList.remove('active');
+      }
+    }
+  });
 </script>
 </body>
 </html>
