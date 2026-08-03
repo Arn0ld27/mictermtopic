@@ -360,7 +360,94 @@
     }
 
     /* ============================================================
-       QUIZ BEE STYLES - High Contrast
+       POPUP / MODAL STYLES
+       ============================================================ */
+    .popup-overlay {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.6);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      z-index: 3000;
+      align-items: center;
+      justify-content: center;
+      animation: fadeIn 0.3s ease;
+    }
+    .popup-overlay.active {
+      display: flex;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.9); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    @keyframes popIn {
+      0% { transform: scale(0.5) rotate(-5deg); opacity: 0; }
+      60% { transform: scale(1.05) rotate(1deg); opacity: 1; }
+      100% { transform: scale(1) rotate(0deg); opacity: 1; }
+    }
+
+    .popup-content {
+      background: var(--bg-card);
+      border-radius: var(--radius-lg);
+      padding: 2.5rem 3rem;
+      max-width: 480px;
+      width: 90%;
+      text-align: center;
+      box-shadow: var(--shadow-lg);
+      border: 4px solid var(--secondary);
+      animation: popIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+      position: relative;
+    }
+    .popup-content .popup-icon {
+      font-size: 4rem;
+      margin-bottom: 0.5rem;
+    }
+    .popup-content h3 {
+      font-size: 1.5rem;
+      color: var(--primary-dark);
+      margin-bottom: 0.5rem;
+      font-weight: 800;
+    }
+    .popup-content p {
+      font-size: 1.1rem;
+      color: var(--text-secondary);
+      margin-bottom: 1.5rem;
+      line-height: 1.6;
+    }
+    .popup-content .popup-btn {
+      padding: 0.75rem 2.5rem;
+      border: none;
+      border-radius: var(--radius-xl);
+      background: linear-gradient(145deg, var(--secondary), #b8922f);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      box-shadow: 0 4px 14px rgba(212, 168, 67, 0.4);
+    }
+    .popup-content .popup-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(212, 168, 67, 0.5);
+    }
+    .popup-content .popup-btn:active {
+      transform: scale(0.96);
+    }
+
+    .popup-content .confetti {
+      font-size: 2rem;
+      letter-spacing: 4px;
+      margin-bottom: 0.5rem;
+    }
+
+    /* ============================================================
+       QUIZ BEE STYLES
        ============================================================ */
     .quiz-container {
       background: var(--bg-quiz);
@@ -527,6 +614,10 @@
       background: var(--danger);
       color: #ffffff;
     }
+    .dot.special-dot {
+      background: var(--secondary);
+      color: #ffffff;
+    }
 
     .question-card {
       background: var(--bg-card);
@@ -549,6 +640,19 @@
       border-color: var(--danger);
       background: var(--danger-light);
     }
+    .question-card.special-question {
+      border-color: var(--secondary);
+      background: var(--secondary-light);
+      border-width: 4px;
+    }
+    .question-card.special-question.correct {
+      border-color: var(--secondary);
+      background: #fef7e6;
+    }
+    .question-card.special-question.incorrect {
+      border-color: var(--secondary);
+      background: #fef0e6;
+    }
 
     .question-card .q-number {
       font-weight: 800;
@@ -565,6 +669,23 @@
       color: var(--text-primary);
       margin-bottom: 1.2rem;
       line-height: 1.7;
+    }
+    .question-card.special-question .q-text {
+      color: var(--primary-dark);
+      font-size: 1.2rem;
+    }
+    .question-card .q-badge {
+      display: inline-block;
+      background: var(--secondary);
+      color: #ffffff;
+      font-size: 0.65rem;
+      font-weight: 800;
+      padding: 0.2rem 0.8rem;
+      border-radius: 20px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 0.5rem;
+      align-self: flex-start;
     }
 
     .options {
@@ -643,6 +764,33 @@
     }
     .option-btn.disabled:hover {
       transform: none;
+    }
+
+    /* Special option styling */
+    .option-btn.special-option {
+      border-color: var(--secondary);
+      background: var(--secondary-light);
+    }
+    .option-btn.special-option:hover:not(.disabled) {
+      border-color: var(--secondary);
+      background: #f5e6b8;
+      transform: translateY(-1px);
+    }
+    .option-btn.special-option.selected {
+      border-color: var(--secondary);
+      background: #f5e6b8;
+    }
+    .option-btn.special-option.selected .opt-letter {
+      background: var(--secondary);
+      color: #ffffff;
+    }
+    .option-btn.special-option.correct-answer {
+      border-color: var(--secondary);
+      background: #fef7e6;
+    }
+    .option-btn.special-option.correct-answer .opt-letter {
+      background: var(--secondary);
+      color: #ffffff;
     }
 
     .quiz-actions {
@@ -736,6 +884,16 @@
     .quiz-result .result-btn {
       margin-top: 1rem;
     }
+    .quiz-result .special-message {
+      margin-top: 0.8rem;
+      padding: 0.8rem 1.5rem;
+      background: var(--secondary-light);
+      border-radius: var(--radius-sm);
+      border: 2px solid var(--secondary);
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+    }
 
     /* ============================================================
        RESPONSIVE BREAKPOINTS
@@ -794,6 +952,7 @@
       .question-card { padding: 1.2rem 1rem; min-height: 200px; border-radius: var(--radius-sm); }
       .question-card .q-text { font-size: 0.95rem; margin-bottom: 1rem; }
       .question-card .q-number { font-size: 0.65rem; }
+      .question-card.special-question .q-text { font-size: 1.05rem; }
 
       .options { grid-template-columns: 1fr; gap: 0.5rem; }
       .option-btn { padding: 0.6rem 0.8rem; font-size: 0.85rem; min-height: 44px; }
@@ -806,8 +965,14 @@
       .quiz-result { padding: 1.5rem 1rem; }
       .quiz-result .score { font-size: 2.5rem; }
       .quiz-result .message { font-size: 0.95rem; }
+      .quiz-result .special-message { font-size: 0.95rem; padding: 0.6rem 1rem; }
 
       .toast-message { bottom: 16px; right: 16px; left: 16px; padding: 12px 16px; font-size: 0.85rem; max-width: 100%; }
+
+      .popup-content { padding: 2rem 1.5rem; max-width: 95%; }
+      .popup-content h3 { font-size: 1.3rem; }
+      .popup-content p { font-size: 1rem; }
+      .popup-content .popup-icon { font-size: 3rem; }
     }
 
     @media (max-width: 420px) {
@@ -825,6 +990,11 @@
       .timer-circle { width: 28px; height: 28px; font-size: 0.75rem; }
       .dot { width: 20px; height: 20px; font-size: 0.45rem; }
       .quiz-btn { font-size: 0.78rem; padding: 0.5rem 1rem; min-height: 40px; }
+
+      .popup-content { padding: 1.5rem 1rem; }
+      .popup-content h3 { font-size: 1.1rem; }
+      .popup-content p { font-size: 0.9rem; }
+      .popup-content .popup-btn { padding: 0.6rem 1.5rem; font-size: 0.9rem; }
     }
 
     @media (max-height: 600px) and (orientation: landscape) {
@@ -845,7 +1015,7 @@
     }
 
     /* ============================================================
-       DARK MODE - High Contrast
+       DARK MODE
        ============================================================ */
     @media (prefers-color-scheme: dark) {
       :root {
@@ -881,14 +1051,22 @@
       .option-btn .opt-letter { background: #1a3550; color: #8aaac8; }
       .option-btn:hover:not(.disabled) { background: #1a3550; border-color: #4a8abf; }
       .option-btn.selected { background: #1a3550; border-color: #4a8abf; }
+      .option-btn.special-option { background: #2a3a2a; border-color: #d4a843; }
+      .option-btn.special-option:hover:not(.disabled) { background: #3a4a3a; border-color: #d4a843; }
+      .option-btn.special-option.selected { background: #3a4a3a; border-color: #d4a843; }
       
       .question-card { background: #15273f; border-color: #1a3550; }
       .question-card.correct { border-color: #0f7b3a; background: #0a2a1a; }
       .question-card.incorrect { border-color: #b91c1c; background: #2a1a1a; }
+      .question-card.special-question { border-color: #d4a843; background: #2a3a2a; }
+      .question-card.special-question .q-text { color: #f5e6b8; }
+      .question-card.special-question.correct { border-color: #d4a843; background: #2a3a2a; }
+      .question-card.special-question.incorrect { border-color: #d4a843; background: #3a2a2a; }
       
       .dot { background: #1a3550; color: #8aaac8; }
       .dot.active { background: #1a3550; border-color: #4a8abf; color: #c8d8e8; }
       .dot.answered { background: #4a8abf; color: #ffffff; }
+      .dot.special-dot { background: #d4a843; color: #ffffff; }
       
       .quiz-btn.secondary { background: #1a3550; color: #c8d8e8; }
       .quiz-btn.secondary:hover:not(:disabled) { background: #2a4a6a; }
@@ -896,6 +1074,7 @@
       .quiz-result { background: #1a3550; border-color: #4a8abf; }
       .quiz-result .score { color: #7ab0e0; }
       .quiz-result .message { color: #e8edf4; }
+      .quiz-result .special-message { background: #2a3a2a; border-color: #d4a843; color: #f5e6b8; }
       
       .toast-message { background: #1a4b70; }
       
@@ -918,10 +1097,27 @@
       .timer-circle { background: #2a5a8a; }
       .timer-circle.warning { background: #b45309; }
       .timer-circle.danger { background: #b91c1c; }
+
+      .popup-content { background: #15273f; border-color: #d4a843; }
+      .popup-content h3 { color: #f5e6b8; }
+      .popup-content p { color: #c8d8e8; }
     }
   </style>
 </head>
 <body>
+
+<!-- POPUP / MODAL -->
+<div class="popup-overlay" id="popupOverlay">
+  <div class="popup-content">
+    <div class="confetti">🎊✨🎉</div>
+    <div class="popup-icon">😄</div>
+    <h3>HINDI NA DAPAT PAG-ISIPAN YAN!</h3>
+    <p>Kasi obvious naman na <strong>POGI SI SIR ARNOLD!</strong> 👔✨</p>
+    <button class="popup-btn" onclick="closePopup()">
+      <i class="fas fa-check-circle"></i> Tama ka naman! 😊
+    </button>
+  </div>
+</div>
 
 <!-- TOAST MESSAGE -->
 <div class="toast-message" id="toastMessage">
@@ -1260,7 +1456,7 @@
 
 <script>
   // ============================================================
-  //  QUIZ DATA - 35+ questions
+  //  QUIZ DATA - 35+ questions + 1 SPECIAL QUESTION
   // ============================================================
   const questionBank = [
     {
@@ -1572,6 +1768,15 @@
         "To play games"
       ],
       correct: 0
+    },
+    // ============================================================
+    //  🎉 SPECIAL LAST QUESTION - Always included!
+    // ============================================================
+    {
+      question: "Pogi ba si Sir Arnold? 🤵",
+      options: ["Yes", "Oo", "Both A and B", "All of the above"],
+      correct: 3,
+      isSpecial: true  // Flag to identify the special question
     }
   ];
 
@@ -1587,6 +1792,7 @@
   let timerInterval = null;
   let isAnswered = false;
   let isQuizFinished = false;
+  let isPopupShowing = false;
   const TOTAL_QUESTIONS = 20;
   const TIME_PER_QUESTION = 15;
 
@@ -1599,14 +1805,26 @@
   }
 
   function initQuiz() {
-    const shuffled = shuffleArray([...questionBank]);
-    currentQuestions = shuffled.slice(0, TOTAL_QUESTIONS);
+    // Get the special question (always the last one)
+    const specialQuestion = questionBank[questionBank.length - 1];
+    
+    // Get all other questions (excluding the special one)
+    const regularQuestions = questionBank.slice(0, -1);
+    
+    // Shuffle and pick 19 regular questions
+    const shuffledRegular = shuffleArray([...regularQuestions]);
+    const selectedRegular = shuffledRegular.slice(0, 19);
+    
+    // Combine: 19 regular + 1 special (always last)
+    currentQuestions = [...selectedRegular, specialQuestion];
+    
     currentIndex = 0;
     selectedAnswers = {};
     correctCount = 0;
     incorrectCount = 0;
     isQuizFinished = false;
     isAnswered = false;
+    isPopupShowing = false;
     
     document.getElementById('quizResult').style.display = 'none';
     document.getElementById('quizResult').innerHTML = '';
@@ -1628,6 +1846,9 @@
       dot.className = 'dot';
       dot.id = `dot-${i}`;
       dot.textContent = i + 1;
+      if (currentQuestions[i].isSpecial) {
+        dot.classList.add('special-dot');
+      }
       container.appendChild(dot);
     }
   }
@@ -1643,12 +1864,26 @@
     const card = document.getElementById('currentQuestionCard');
     card.className = 'question-card';
     
+    // Add special styling for the last question
+    if (q.isSpecial) {
+      card.classList.add('special-question');
+    }
+    
     document.getElementById('qNumber').textContent = `Question ${index + 1} of ${currentQuestions.length}`;
-    document.getElementById('qText').textContent = q.question;
+    
+    // Add special badge for the last question
+    let questionText = q.question;
+    if (q.isSpecial) {
+      questionText = `<span class="q-badge">🎉 BONUS</span> ${q.question}`;
+    }
+    document.getElementById('qText').innerHTML = questionText;
     
     document.querySelectorAll('.dot').forEach((dot, i) => {
       dot.className = 'dot';
       if (i === index) dot.classList.add('active');
+      if (currentQuestions[i].isSpecial) {
+        dot.classList.add('special-dot');
+      }
       if (selectedAnswers[i] !== undefined && selectedAnswers[i] !== -1) {
         dot.classList.add('answered');
       }
@@ -1664,6 +1899,9 @@
     q.options.forEach((opt, optIndex) => {
       const btn = document.createElement('button');
       btn.className = 'option-btn';
+      if (q.isSpecial) {
+        btn.classList.add('special-option');
+      }
       btn.innerHTML = `<span class="opt-letter">${letters[optIndex]}</span> ${opt}`;
       btn.dataset.optIndex = optIndex;
       btn.onclick = () => selectOption(index, optIndex);
@@ -1739,11 +1977,74 @@
     }
   }
 
+  function showPopup() {
+    if (isPopupShowing) return;
+    isPopupShowing = true;
+    document.getElementById('popupOverlay').classList.add('active');
+  }
+
+  function closePopup() {
+    document.getElementById('popupOverlay').classList.remove('active');
+    isPopupShowing = false;
+    
+    // After popup closes, mark the special question as answered and auto-advance
+    if (!isQuizFinished) {
+      const qIndex = currentIndex;
+      const q = currentQuestions[qIndex];
+      
+      if (q.isSpecial && !isAnswered) {
+        // Mark as answered with correct answer (index 3 - "All of the above")
+        isAnswered = true;
+        clearInterval(timerInterval);
+        
+        // Auto-select the correct answer
+        selectedAnswers[qIndex] = 3;
+        correctCount++;
+        
+        // Update UI to show correct answer
+        const options = document.querySelectorAll('.option-btn');
+        options.forEach((btn, i) => {
+          btn.classList.add('disabled');
+          if (i === q.correct) {
+            btn.classList.add('correct-answer');
+          }
+        });
+        
+        const card = document.getElementById('currentQuestionCard');
+        card.classList.add('correct');
+        
+        updateDot(qIndex, true);
+        updateStats();
+        
+        // Auto advance after 1.5 seconds
+        setTimeout(() => {
+          if (!isQuizFinished) {
+            currentIndex++;
+            if (currentIndex < currentQuestions.length) {
+              showQuestion(currentIndex);
+            } else {
+              finishQuiz();
+            }
+          }
+        }, 1500);
+      }
+    }
+  }
+
   function selectOption(qIndex, optIndex) {
     if (isAnswered || isQuizFinished) return;
     if (selectedAnswers[qIndex] !== undefined && selectedAnswers[qIndex] !== -1) return;
     
     const q = currentQuestions[qIndex];
+    
+    // Check if this is the special question
+    if (q.isSpecial) {
+      // Show the popup for any option clicked on the special question
+      showPopup();
+      return; // Don't proceed with normal answer handling
+    }
+    
+    // Normal question handling
     const isCorrect = optIndex === q.correct;
     
     isAnswered = true;
@@ -1787,6 +2088,9 @@
     const dot = document.getElementById(`dot-${index}`);
     if (dot) {
       dot.className = 'dot';
+      if (currentQuestions[index].isSpecial) {
+        dot.classList.add('special-dot');
+      }
       dot.classList.add(isCorrect ? 'correct-dot' : 'incorrect-dot');
     }
   }
@@ -1829,6 +2133,13 @@
     let message = '';
     let emoji = '';
     
+    // Check if the special question was answered correctly
+    const specialIndex = currentQuestions.length - 1;
+    const specialCorrect = selectedAnswers[specialIndex] === currentQuestions[specialIndex].correct;
+    const specialMessage = specialCorrect 
+      ? '🎉 Sir Arnold is indeed pogi! Salamat po! 😄' 
+      : '😮 You didn\'t think Sir Arnold is pogi? Reconsider! 🤔';
+    
     if (percentage >= 90) { 
       message = '🌟 Excellent! You\'re a Web & Internet expert!'; 
       emoji = '🏆'; 
@@ -1848,6 +2159,7 @@
         <div class="score">${correctCount}/${total}</div>
         <div class="score-label">${percentage}% correct</div>
         <div class="message">${emoji} ${message}</div>
+        <div class="special-message">${specialMessage}</div>
         <br>
         <button class="quiz-btn primary result-btn" onclick="resetQuiz()">
           <i class="fas fa-redo"></i> Try Again
@@ -1860,6 +2172,8 @@
 
   function resetQuiz() {
     clearInterval(timerInterval);
+    isPopupShowing = false;
+    document.getElementById('popupOverlay').classList.remove('active');
     initQuiz();
     const quizSection = document.getElementById('quiz-section');
     if (quizSection) {
